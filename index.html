@@ -24,11 +24,7 @@
             --bio-cream: #F1F8E9;
             --dark-forest: #0D4F3C;
             --light-sage: #81C784;
-            --accent-teal: #26A69A;
-            --steam-blue: #B3E5FC;
-            --nature-brown: #6D4C41;
             
-            /*test*/
             /* Semantic color assignments */
             --primary-color: var(--primary-forest);
             --secondary-color: var(--secondary-forest);
@@ -558,7 +554,7 @@
             right: 0;
             bottom: 0;
             background: url('Images/Eco_Landing.jpg') center/cover no-repeat;
-            opacity: 0.84;
+            opacity: 0.6;
             z-index: 0;
         }
         
@@ -726,19 +722,20 @@
         }
 
         .btn-outline {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.2);
             color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
             padding: 16px 38px;
             font-weight: 600;
             font-size: 1.1rem;
             border-radius: 50px;
             transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
 
         .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.7);
             transform: translateY(-2px);
         }
 
@@ -1049,16 +1046,6 @@
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
         }
 
         @keyframes scaleIn {
@@ -1761,254 +1748,6 @@
             }
         }
 
-        /* Pricing Section */
-        .pricing-section {
-            padding: 5rem 0;
-            background: var(--light-bg);
-            position: relative;
-        }
-
-        .pricing-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .pricing-header h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--dark-text);
-            margin-bottom: 1rem;
-        }
-
-        .pricing-header p {
-            font-size: 1.3rem;
-            color: var(--light-text);
-        }
-
-        .price-highlight {
-            color: var(--primary-green);
-            font-weight: 700;
-        }
-
-        .pricing-tiers {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .pricing-tier {
-            background: var(--white);
-            border-radius: var(--border-radius-xl);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            border: 2px solid var(--light-gray);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pricing-tier.featured {
-            border-color: var(--bright-yellow);
-            transform: scale(1.05);
-            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.25);
-        }
-
-        .pricing-tier:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .pricing-tier.featured:hover {
-            transform: scale(1.05) translateY(-8px);
-        }
-
-        .tier-badge {
-            background: var(--light-gray);
-            color: var(--dark-text);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 1.5rem;
-        }
-
-        .featured-badge {
-            background: linear-gradient(135deg, var(--bright-yellow), var(--yellow-hover));
-            color: var(--primary-navy);
-        }
-
-        .pricing-tier h3 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--dark-text);
-            margin-bottom: 1.5rem;
-        }
-
-        .tier-price {
-            margin-bottom: 2rem;
-        }
-
-        .tier-price .price {
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--vivid-blue);
-            line-height: 1;
-        }
-
-        .tier-price .period {
-            font-size: 1.1rem;
-            color: var(--light-text);
-            font-weight: 500;
-        }
-
-        .tier-features {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 2rem;
-            text-align: left;
-        }
-
-        .tier-features li {
-            padding: 0.75rem 0;
-            color: var(--dark-text);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .tier-features i {
-            color: var(--success-green);
-            font-size: 0.9rem;
-            width: 16px;
-        }
-
-        .tier-btn {
-            width: 100%;
-            padding: 1rem 2rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .pricing-calculator {
-            background: var(--white);
-            border-radius: var(--border-radius-xl);
-            padding: 3rem 2rem;
-            text-align: center;
-            border: 1px solid var(--light-gray);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .pricing-calculator h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--dark-text);
-            margin-bottom: 1rem;
-        }
-
-        .pricing-calculator > p {
-            color: var(--light-text);
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        .calculator-controls {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .control-group {
-            text-align: left;
-        }
-
-        .control-group label {
-            display: block;
-            font-weight: 600;
-            color: var(--dark-text);
-            margin-bottom: 0.5rem;
-        }
-
-        .control-group select {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid var(--light-gray);
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            font-family: 'Nunito', sans-serif;
-            background: var(--white);
-            color: var(--dark-text);
-            cursor: pointer;
-            transition: border-color 0.3s ease;
-        }
-
-        .control-group select:focus {
-            outline: none;
-            border-color: var(--vivid-blue);
-        }
-
-        .price-result {
-            background: var(--light-bg);
-            border-radius: var(--border-radius-lg);
-            padding: 2rem;
-            margin-top: 2rem;
-        }
-
-        .estimated-price {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .price-amount {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: var(--vivid-blue);
-        }
-
-        .price-note {
-            color: var(--light-text);
-            font-size: 0.9rem;
-            font-style: italic;
-        }
-
-        @media (max-width: 768px) {
-            .pricing-section {
-                padding: 3rem 0;
-            }
-
-            .pricing-header h2 {
-                font-size: 2.2rem;
-            }
-
-            .pricing-tiers {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .pricing-tier.featured {
-                transform: none;
-            }
-
-            .pricing-tier.featured:hover {
-                transform: translateY(-8px);
-            }
-
-            .calculator-controls {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .pricing-calculator {
-                padding: 2rem 1.5rem;
-            }
-
-            .price-amount {
-                font-size: 2rem;
-            }
-        }
 
         /* Making Your House Clean Section */
         .house-clean-section {
@@ -4074,7 +3813,7 @@
                 
                 <div class="eco-benefits-image">
                     <div class="steam-image-container">
-                        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=500&h=400&fit=crop" alt="Steam Cleaning Process">
+                        <img src="Images/Professional_Tools.jpg" alt="Steam Cleaning Process">
                     </div>
                 </div>
             </div>
@@ -4615,52 +4354,6 @@
             });
         }
         
-        // Portfolio filtering
-        function initPortfolioFiltering() {
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const galleryItems = document.querySelectorAll('.before-after-card');
-            
-            if (filterButtons.length === 0 || galleryItems.length === 0) {
-                console.warn('Portfolio filter elements not found');
-                return;
-            }
-            
-            filterButtons.forEach(button => {
-                button.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    // Remove active class from all buttons
-                    filterButtons.forEach(btn => btn.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    const filter = this.getAttribute('data-filter');
-                    
-                    galleryItems.forEach((item, index) => {
-                        const category = item.getAttribute('data-category');
-                        
-                        if (filter === 'all' || category === filter) {
-                            item.style.display = 'block';
-                            item.style.opacity = '0';
-                            item.style.transform = 'translateY(30px)';
-                            
-                            // Stagger the animation
-                            setTimeout(() => {
-                                item.style.transition = 'all 0.5s ease-out';
-                                item.style.opacity = '1';
-                                item.style.transform = 'translateY(0)';
-                            }, index * 100);
-                        } else {
-                            item.style.transition = 'all 0.3s ease-out';
-                            item.style.opacity = '0';
-                            item.style.transform = 'translateY(-20px)';
-                            setTimeout(() => {
-                                item.style.display = 'none';
-                            }, 300);
-                        }
-                    });
-                });
-            });
-        }
 
         // Enhanced smooth scrolling with offset for fixed navbar
         function initSmoothScrolling() {
@@ -4690,32 +4383,6 @@
             });
         }
         
-        // Pricing Calculator
-        function initPricingCalculator() {
-            const homeSizeSelect = document.getElementById('homeSize');
-            const cleaningTypeSelect = document.getElementById('cleaningType');
-            const priceDisplay = document.getElementById('calculatedPrice');
-            
-            function calculatePrice() {
-                const homeSize = parseInt(homeSizeSelect.value);
-                const hourlyRate = parseInt(cleaningTypeSelect.value);
-                
-                // Simple calculation: base hours based on home size
-                let baseHours = 2; // minimum hours
-                if (homeSize >= 80) baseHours = 4;
-                if (homeSize >= 120) baseHours = 6;
-                if (homeSize >= 150) baseHours = 8;
-                
-                const totalPrice = baseHours * hourlyRate;
-                priceDisplay.textContent = totalPrice + ' лв';
-            }
-            
-            if (homeSizeSelect && cleaningTypeSelect && priceDisplay) {
-                homeSizeSelect.addEventListener('change', calculatePrice);
-                cleaningTypeSelect.addEventListener('change', calculatePrice);
-                calculatePrice(); // Initial calculation
-            }
-        }
 
         // Floating CTA Management
         function initFloatingCTA() {
@@ -4741,9 +4408,7 @@
         // Single DOMContentLoaded event listener
         document.addEventListener('DOMContentLoaded', function() {
             // Initialize all components
-            initPortfolioFiltering();
             initSmoothScrolling();
-            initPricingCalculator();
             initFloatingCTA();
             
             // Observe sections for animations
