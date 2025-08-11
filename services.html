@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - Тоби Тобиас ЕОود | ECO Почистване с Пара</title>
+    <meta name="description" content="Професионални ECO услуги за почистване с пара. Абонаментно почистване на домове и офиси, почистване на бани и кухни, дълбоко почистване и изпиране на мека мебел.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="Images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* ECO/BIO/STEAM Color Palette */
+            --primary-forest: #0D4F3C;
+            --secondary-forest: #1B5E20;
+            --eco-green: #00C851;
+            --bio-mint: #4DD0E1;
+            --steam-white: #F8FFFE;
+            --pure-white: #FFFFFF;
+            --bio-cream: #F1F8E9;
+            --dark-forest: #0D4F3C;
+            --light-sage: #81C784;
+            --accent-teal: #26A69A;
+            --steam-blue: #B3E5FC;
+            --nature-brown: #6D4C41;
+            
+            /* Semantic color assignments */
+            --primary-color: var(--primary-forest);
+            --secondary-color: var(--secondary-forest);
+            --accent-color: var(--eco-green);
+            --highlight-color: var(--bio-mint);
+            --white: var(--pure-white);
+            --light-bg: var(--bio-cream);
+            --dark-text: var(--dark-forest);
+            --medium-text: #2E7D32;
+            --light-text: #388E3C;
+            --success-green: var(--eco-green);
+            --accent-hover: #00A047;
+            --text-on-dark: var(--steam-white);
+            --text-on-light: var(--primary-forest);
+            
+            /* Legacy compatibility */
+            --primary-navy: var(--primary-forest);
+            --secondary-navy: var(--secondary-forest);
+            --bright-yellow: var(--eco-green);
+            --vivid-blue: var(--bio-mint);
+            --light-gray: var(--bio-cream);
+            --yellow-hover: var(--accent-hover);
+            
+            /* Shadows with natural tones */
+            --shadow-sm: 0 1px 2px 0 rgba(13, 79, 60, 0.05);
+            --shadow: 0 4px 6px -1px rgba(13, 79, 60, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(13, 79, 60, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(13, 79, 60, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(13, 79, 60, 0.25);
+            --shadow-light: 0 1px 3px 0 rgba(13, 79, 60, 0.1), 0 1px 2px 0 rgba(13, 79, 60, 0.06);
+            --shadow-medium: 0 4px 6px -1px rgba(13, 79, 60, 0.1), 0 2px 4px -1px rgba(13, 79, 60, 0.06);
+            --shadow-large: 0 10px 15px -3px rgba(13, 79, 60, 0.1), 0 4px 6px -2px rgba(13, 79, 60, 0.05);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* MOBILE FIRST APPROACH */
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background: var(--white);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            /* Mobile-first: No padding-top, will be added in media queries */
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem; /* Mobile-first: smaller padding */
+        }
+
+        /* Two-Tier Navigation */
+        /* Top Bar Section */
+        .top-bar {
+            background: var(--primary-forest);
+            color: var(--text-on-dark);
+            padding: 0.75rem 0;
+            font-size: 0.9rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1001;
+            transition: transform 0.3s ease;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar-left,
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-on-dark);
+        }
+        
+        .top-bar-item i {
+            color: var(--bio-mint);
+            font-size: 0.9rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 0.75rem;
+            margin-left: 1rem;
+        }
+        
+        .social-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(77, 208, 225, 0.2);
+            color: var(--text-on-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--bio-mint);
+            color: var(--primary-forest);
+            transform: scale(1.1);
+        }
+        
+        /* Main Navigation Section */
+        .main-nav {
+            background: var(--steam-white);
+            box-shadow: 0 2px 10px rgba(13, 79, 60, 0.1);
+            padding: 1rem 0;
+            position: fixed;
+            top: 44px; /* Height of top bar */
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .main-nav.scrolled {
+            top: 0;
+            box-shadow: 0 4px 20px rgba(13, 79, 60, 0.15);
+        }
+        
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .nav-left,
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex: 1;
+        }
+        
+        .nav-right {
+            justify-content: flex-end;
+        }
+        
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-forest);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .logo:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--eco-green);
+            font-size: 1.6rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-on-light);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.75rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover {
+            color: var(--eco-green);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--eco-green);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background: var(--eco-green);
+            color: var(--steam-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 200, 81, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 200, 81, 0.4);
+        }
+        
+        /* Mobile Navigation */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            gap: 4px;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-forest);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-forest), var(--secondary-forest));
+            z-index: 9999;
+            transition: var(--transition-slow);
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            left: 0;
+        }
+        
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-bottom: 1px solid rgba(77, 208, 225, 0.2);
+        }
+        
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: var(--text-on-dark);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-close:hover {
+            background: rgba(77, 208, 225, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 2rem;
+        }
+        
+        .mobile-nav-menu li {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-nav-link {
+            color: var(--text-on-dark);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .mobile-nav-link:hover {
+            background: rgba(0, 200, 81, 0.2);
+            color: var(--bio-mint);
+        }
+        
+        .mobile-nav-link i {
+            color: var(--eco-green);
+            font-size: 1.2rem;
+        }
+        
+        .mobile-contact {
+            padding: 2rem;
+            border-top: 1px solid rgba(77, 208, 225, 0.2);
+            margin-top: auto;
+        }
+        
+        .mobile-contact-item {
+            color: var(--text-on-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .mobile-contact-item i {
+            color: var(--bio-mint);
+            width: 20px;
+        }
+
+        .nav-container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem; /* Mobile-first: smaller padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem; /* Mobile-first: smaller height */
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.3rem; /* Mobile-first: smaller */
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1001;
+        }
+
+        .logo i {
+            color: var(--eco-green);
+            font-size: 1.2rem;
+        }
+
+        /* Mobile-first: Hide desktop menu initially */
+        .nav-menu {
+            display: none;
+        }
+
+        .nav-link {
+            color: var(--eco-green);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--eco-green);
+            background: rgba(0, 200, 81, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--eco-green);
+            background: rgba(0, 200, 81, 0.1);
+        }
+
+        /* Mobile-first: Hide desktop nav-right initially */
+        .nav-right {
+            display: none;
+        }
+
+        /* Dropdown Menu */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 250px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(74, 144, 255, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--dark-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(74, 144, 255, 0.1);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(74, 144, 255, 0.1);
+            color: var(--vivid-blue);
+            transform: translateX(5px);
+        }
+
+        .dropdown-item i {
+            margin-right: 0.5rem;
+            width: 16px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-contact {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-contact i {
+            color: var(--bright-yellow);
+            font-size: 1.1rem;
+        }
+
+        .btn-quote {
+            background: var(--bright-yellow);
+            color: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-quote:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            background: var(--yellow-hover);
+        }
+
+        /* Mobile menu button - Mobile first: show by default */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--eco-green);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(0, 200, 81, 0.1);
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Mobile Menu Overlay - Proper Z-index Stacking */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh; /* Use dynamic viewport height for better mobile support */
+            background: linear-gradient(135deg, var(--primary-forest), var(--secondary-forest));
+            z-index: 9999; /* Highest z-index */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+            will-change: transform;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 2rem;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInMobile 0.5s ease-out forwards;
+        }
+
+        .mobile-nav-menu li:nth-child(1) { animation-delay: 0.1s; }
+        .mobile-nav-menu li:nth-child(2) { animation-delay: 0.2s; }
+        .mobile-nav-menu li:nth-child(3) { animation-delay: 0.3s; }
+        .mobile-nav-menu li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInMobile {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .mobile-nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            background: rgba(0, 200, 81, 0.1);
+            color: var(--eco-green);
+            transform: translateX(10px);
+        }
+
+        .mobile-contact {
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-contact-item i {
+            color: var(--eco-green);
+            width: 20px;
+        }
+
+        /* CRITICAL MOBILE HERO FIX - Services Hero Section */
+        .services-hero {
+            min-height: auto !important;
+            height: auto !important;
+            padding: calc(44px + 4rem + 2rem) 0 40px 0 !important; /* Top bar + nav + extra space */
+            display: block !important;
+            background: linear-gradient(135deg, var(--primary-forest) 0%, var(--secondary-forest) 100%);
+            color: var(--text-on-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Remove decorative elements that cause overlap on mobile */
+        .services-hero::before {
+            display: none;
+        }
+
+        /* Hero Container - Mobile Optimized */
+        .services-hero .container {
+            padding: 2rem 1.5rem !important;
+            max-width: 100% !important;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Fix overlapping title - Mobile First */
+        .services-hero h1 {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.2rem !important;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem !important;
+            position: relative !important;
+            z-index: 10 !important;
+            line-height: 1.2 !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            text-align: center;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8), 0px 0px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Fix description positioning - Mobile First */
+        .services-hero p {
+            font-size: 1.1rem !important;
+            color: var(--white);
+            max-width: 100%;
+            margin: 0 auto 1.5rem auto !important;
+            position: relative !important;
+            z-index: 10 !important;
+            line-height: 1.5 !important;
+            text-align: center;
+            padding: 0 1rem;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8), 0px 0px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ensure proper stacking order for all hero elements */
+        .services-hero > * {
+            position: relative !important;
+            z-index: 2 !important;
+        }
+
+        .highlight {
+            color: var(--eco-green);
+            font-weight: 900;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8), 0px 0px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Service Detail Section - Mobile First */
+        .service-detail {
+            padding: 2rem 0; /* Mobile-first: smaller padding */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .service-detail:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .service-detail:nth-child(odd) {
+            background: var(--white);
+        }
+
+        .service-detail-grid {
+            display: flex; /* Mobile-first: vertical stack */
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Before/After Slider */
+        .before-after-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        /* Mobile optimization for before-after sliders */
+        @media (max-width: 768px) {
+            .before-after-container {
+                order: 1; /* Show images first on mobile */
+            }
+            
+            .service-detail-content {
+                order: 2; /* Show content after images on mobile */
+            }
+            
+            .service-image-container {
+                order: 1; /* Ensure consistent order */
+            }
+        }
+
+        .before-after-slider {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: grab;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .before-after-slider:active {
+            cursor: grabbing;
+        }
+
+        .before-image,
+        .after-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .before-image {
+            background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop');
+        }
+
+        .after-image {
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=300&fit=crop');
+            clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+            transition: clip-path 0.3s ease;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--vivid-blue), var(--bright-yellow));
+            cursor: ew-resize;
+            z-index: 3;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }
+
+        .slider-handle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--vivid-blue), var(--bright-yellow));
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 15px rgba(74, 144, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .slider-handle::after {
+            content: '↔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .slider-handle:hover::before {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(74, 144, 255, 0.4);
+        }
+
+        .before-after-labels {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: 1rem;
+            display: flex;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .label {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Image Container Styles */
+        .service-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .service-image-container.slide-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .service-image-container:nth-child(even) {
+            transform: translateX(50px);
+        }
+
+        .service-image-container:nth-child(even).slide-in {
+            transform: translateX(0);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            border-radius: 20px;
+        }
+
+        .service-image-container:hover .service-image {
+            transform: scale(1.05);
+        }
+
+        .service-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(26, 27, 58, 0.8), rgba(74, 144, 255, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .service-image-container:hover .service-image-overlay {
+            opacity: 1;
+        }
+
+        /* Content Animation */
+        .service-detail-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .service-detail-content.slide-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-detail-content h2 {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-detail-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(74, 144, 255, 0.1);
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li i {
+            color: var(--success-green);
+            font-size: 1rem;
+        }
+
+        .service-icon-large {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--vivid-blue), var(--bright-yellow));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(74, 144, 255, 0.3);
+        }
+
+        .eco-badge-large {
+            background: var(--success-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .btn-contact {
+            background: var(--eco-green);
+            color: var(--steam-white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 200, 81, 0.3);
+        }
+
+        .btn-contact:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 200, 81, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-forest);
+            color: var(--text-on-dark);
+            padding: 4rem 0 2rem 0;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 2rem;
+            color: var(--eco-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--eco-green);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--eco-green), var(--bio-mint));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-forest);
+            transition: var(--transition);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-large);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Scroll to top button - Mobile First */
+        .scroll-top {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--vivid-blue), var(--bright-yellow));
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999; /* Below navbar but above content */
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-large);
+        }
+
+        /* === CRITICAL MOBILE HERO FIXES === */
+        
+        /* Mobile-first critical fixes - Override any conflicts */
+        @media (max-width: 767px) {
+            .services-hero {
+                min-height: auto !important;
+                height: auto !important;
+                display: block !important;
+            }
+            
+            .services-hero .container {
+                position: relative !important;
+                z-index: 10 !important;
+            }
+            
+            .services-hero h1,
+            .services-hero p {
+                position: relative !important;
+                z-index: 10 !important;
+            }
+            
+            /* Remove decorative elements causing overlap */
+            .services-hero::before {
+                display: none !important;
+            }
+            
+            /* Ensure proper stacking order */
+            .services-hero > * {
+                position: relative !important;
+                z-index: 2 !important;
+            }
+        }
+        
+        /* Ultra-small devices fix */
+        @media (max-width: 480px) {
+            .services-hero {
+                padding: 70px 0 30px 0 !important;
+            }
+            
+            .services-hero .container {
+                padding: 1.5rem 1rem !important;
+            }
+            
+            .services-hero h1 {
+                font-size: 1.8rem !important;
+            }
+            
+            .services-hero p {
+                font-size: 1rem !important;
+            }
+        }
+
+        /* Small tablets and large phones - 576px and up */
+        @media (min-width: 576px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .services-hero {
+                padding: 90px 0 50px 0 !important;
+            }
+            
+            .services-hero h1 {
+                font-size: 2.5rem !important;
+            }
+            
+            .services-hero p {
+                font-size: 1.2rem !important;
+            }
+            
+            .services-hero .container {
+                padding: 2.5rem 2rem !important;
+            }
+        }
+
+        /* Two-tier navigation responsive styles */
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .top-bar-left,
+            .top-bar-right {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .top-bar {
+                padding: 1rem 0;
+            }
+            
+            .main-nav {
+                top: 80px; /* Adjusted for taller mobile top bar */
+            }
+            
+            .nav-left,
+            .nav-right {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .logo {
+                position: static;
+                transform: none;
+            }
+            
+            .nav-content {
+                justify-content: space-between;
+            }
+            
+            .services-hero {
+                padding: calc(80px + 1rem + 4rem) 0 40px 0 !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .top-bar-item {
+                font-size: 0.8rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Medium tablets - 768px and up */
+        @media (min-width: 768px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+            
+            .nav-left,
+            .nav-right {
+                display: flex;
+            }
+            
+            .services-hero {
+                padding: calc(44px + 1rem + 4rem) 0 4rem 0 !important;
+            }
+            
+            .services-hero .container {
+                padding: 3rem 2rem !important;
+                max-width: 1200px !important;
+            }
+            
+            .services-hero h1 {
+                font-size: 3rem !important;
+            }
+            
+            .services-hero p {
+                font-size: 1.2rem !important;
+                max-width: 600px;
+            }
+            
+            /* Re-enable decorative elements on desktop */
+            .services-hero::before {
+                display: block;
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 300px;
+                height: 300px;
+                background: var(--bright-yellow);
+                border-radius: 50%;
+                opacity: 0.1;
+                transform: translate(100px, -100px);
+                z-index: 1;
+            }
+            
+            .service-detail {
+                padding: 3rem 0;
+            }
+            
+            .service-detail-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+            
+            /* Alternate layout for even service sections */
+            .service-detail:nth-child(even) .service-detail-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .service-detail:nth-child(even) .service-detail-content {
+                order: 1;
+            }
+            
+            .service-detail:nth-child(even) .service-image-container,
+            .service-detail:nth-child(even) .before-after-container {
+                order: 2;
+            }
+            
+            .container {
+                max-width: 1200px;
+                padding: 0 2rem;
+            }
+            
+            .scroll-top {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 2rem;
+                right: 2rem;
+            }
+        }
+
+        /* Large screens - 992px and up */
+        @media (min-width: 992px) {
+            .service-detail-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            
+            .services-hero h1 {
+                font-size: 3.5rem !important;
+            }
+            
+            .services-hero .container {
+                max-width: 1400px !important;
+            }
+            
+            .service-detail {
+                padding: 4rem 0;
+            }
+        }
+
+        /* Extra large screens - 1200px and up */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1400px;
+            }
+            
+            .nav-container {
+                max-width: 1400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <div class="top-bar-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+359 88 123 4567</span>
+                    </div>
+                    <div class="top-bar-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Пон-Пет: 8:00-18:00</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="top-bar-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@tobi-tobias.bg</span>
+                    </div>
+                    <div class="top-bar-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>София, България</span>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <a href="index.html" class="nav-link">Начало</a>
+                    <a href="services.html" class="nav-link">Услуги</a>
+                    <a href="index.html#testimonials" class="nav-link">Отзиви</a>
+                </div>
+                
+                <a href="index.html" class="logo">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Тоби Тобиас</span>
+                </a>
+                
+                <div class="nav-right">
+                    <a href="index.html#contact" class="nav-link">Контакт</a>
+                    <a href="tel:+359881234567" class="cta-button">Обадете се</a>
+                </div>
+                
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-sparkles"></i>
+                Тоби Тобиас
+            </a>
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-home"></i>Начало</a></li>
+            <li><a href="services.html" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-briefcase"></i>Услуги</a></li>
+            <li><a href="index.html#testimonials" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-comments"></i>Отзиви</a></li>
+            <li><a href="index.html#contact" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-phone"></i>Контакт</a></li>
+        </ul>
+        <div class="mobile-contact">
+            <div class="mobile-contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+359 88 123 4567</span>
+            </div>
+            <div class="mobile-contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>info@tobi-tobias.bg</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+        <div class="container">
+            <h1>Нашите <span class="highlight">Професионални</span> Услуги</h1>
+            <p>Предлагаме широка гама от специализирани услуги за почистване с 100% парна технология - безопасно, ефективно и екологично чисто.</p>
+        </div>
+    </section>
+
+    <!-- Service 1: Home Subscription Cleaning -->
+    <section class="service-detail" id="home-cleaning">
+        <div class="container">
+            <div class="service-detail-grid">
+                <div class="service-image-container">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=300&fit=crop" alt="Home Cleaning Service" class="service-image">
+                    <div class="service-image-overlay">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="eco-badge-large">ECO</div>
+                </div>
+                <div class="before-after-container">
+                    <div class="before-after-slider" data-service="home">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                    <div class="before-after-slider" data-service="home2">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail-content">
+                    <h2>Абонаментно почистване на домове</h2>
+                    <p>Абонаментното почистване на дома е най-лесният начин да се отървете от досадните ангажименти за почистване. Нашият професионален екип ще поддържа вашия дом в перфектно състояние с редовни посещения по график, който отговаря на вашите нужди.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> 1, 2, 4 или 8 посещения месечно</li>
+                        <li><i class="fas fa-check-circle"></i> Персонализирана оферта според вашите нужди</li>
+                        <li><i class="fas fa-check-circle"></i> Безплатна консултация и оценка</li>
+                        <li><i class="fas fa-check-circle"></i> Точност и коректност във всяко посещение</li>
+                        <li><i class="fas fa-check-circle"></i> Дискретност и лоялност</li>
+                        <li><i class="fas fa-check-circle"></i> Гъвкаво планиране на посещенията</li>
+                    </ul>
+                    <a href="tel:+359881234567" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Обадете се
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 2: Bathroom Cleaning -->
+    <section class="service-detail" id="bathroom-cleaning">
+        <div class="container">
+            <div class="service-detail-grid">
+                <div class="before-after-container">
+                    <div class="before-after-slider" data-service="bathroom">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                    <div class="before-after-slider" data-service="bathroom2">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail-content">
+                    <h2>Почистване на бани</h2>
+                    <p>Специализирано почистване на бани с парна технология, която ефективно премахва варовика, мухъла и бактериите без използване на агресивни химикали. Нашите специалисти работят с професионално оборудване за перфектни резултати.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Цялостно почистване на душ кабини</li>
+                        <li><i class="fas fa-check-circle"></i> Професионално почистване на вани и плочки</li>
+                        <li><i class="fas fa-check-circle"></i> Дезинфекция на тоалетни без химикали</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на фуги при нужда</li>
+                        <li><i class="fas fa-check-circle"></i> Премахване на варовик и водни петна</li>
+                        <li><i class="fas fa-check-circle"></i> Антибактериална защита с пара</li>
+                    </ul>
+                    <a href="tel:+359881234567" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Обадете се
+                    </a>
+                </div>
+                <div class="service-image-container">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&h=300&fit=crop" alt="Bathroom Cleaning Service" class="service-image">
+                    <div class="service-image-overlay">
+                        <i class="fas fa-bath"></i>
+                    </div>
+                    <div class="eco-badge-large">ECO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 3: Kitchen Cleaning -->
+    <section class="service-detail" id="kitchen-cleaning">
+        <div class="container">
+            <div class="service-detail-grid">
+                <div class="service-image-container">
+                    <img src="https://images.unsplash.com/photo-1556909005-f8b8c50ac1cd?w=500&h=300&fit=crop" alt="Kitchen Cleaning Service" class="service-image">
+                    <div class="service-image-overlay">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="eco-badge-large">ECO</div>
+                </div>
+                <div class="before-after-container">
+                    <div class="before-after-slider" data-service="kitchen">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                    <div class="before-after-slider" data-service="kitchen2">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail-content">
+                    <h2>Почистване на кухни</h2>
+                    <p>Дълбоко почистване на кухни с парна технология, която ефективно премахва мазнините и замърсяванията от всички повърхности. Специално внимание се отделя на електроуредите и труднодостъпните места.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Почистване на всички електро уреди</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на шкафове - външно и вътрешно</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на всички плотове и пода</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на фуги при нужда</li>
+                        <li><i class="fas fa-check-circle"></i> Дегресиране с парна технология</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на абсорбатор и филтри</li>
+                    </ul>
+                    <a href="tel:+359881234567" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Обадете се
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 4: Office Subscription Cleaning -->
+    <section class="service-detail" id="office-cleaning">
+        <div class="container">
+            <div class="service-detail-grid">
+                <div class="before-after-container">
+                    <div class="before-after-slider" data-service="office">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                    <div class="before-after-slider" data-service="office2">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail-content">
+                    <h2>Абонаментно почистване на офиси</h2>
+                    <p>Професионално поддържане на офис пространства с гъвкави абонаментни планове. Осигуряваме чиста и здравословна работна среда за вашите служители и клиенти с редовни посещения по удобен за вас график.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> 1, 2, 4 или 8 посещения месечно</li>
+                        <li><i class="fas fa-check-circle"></i> Персонализирана оферта за бизнеса ви</li>
+                        <li><i class="fas fa-check-circle"></i> Безплатна консултация и планиране</li>
+                        <li><i class="fas fa-check-circle"></i> Точност и коректност в работното време</li>
+                        <li><i class="fas fa-check-circle"></i> Дискретност и професионализъм</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване извън работното време</li>
+                    </ul>
+                    <a href="tel:+359881234567" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Обадете се
+                    </a>
+                </div>
+                <div class="service-image-container">
+                    <img src="Images/Image.jpg" alt="Office Cleaning Service Team Member" class="service-image">
+                    <div class="eco-badge-large">ECO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 5: Home Detailing -->
+    <section class="service-detail" id="home-detailing">
+        <div class="container">
+            <div class="service-detail-grid">
+                <div class="service-image-container">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&h=300&fit=crop" alt="Deep Cleaning Service" class="service-image">
+                    <div class="service-image-overlay">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <div class="eco-badge-large">ECO</div>
+                </div>
+                <div class="before-after-container">
+                    <div class="before-after-slider" data-service="deep">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                    <div class="before-after-slider" data-service="deep2">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail-content">
+                    <h2>Home Detailing - дълбоко почистване</h2>
+                    <p>Home Detailing е нашата премиум услуга за дълбоко почистване, която включва всички детайли в дома. Перфектно решение след ремонт, преди празници или когато искате да освежите напълно вашето пространство.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Кърпене на прах от всички повърхности</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на тавани и високи места</li>
+                        <li><i class="fas fa-check-circle"></i> Основно и дълбоко почистване на дома</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на фуги при нужда</li>
+                        <li><i class="fas fa-check-circle"></i> Внимание към всички детайли</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване след ремонтни дейности</li>
+                    </ul>
+                    <a href="tel:+359881234567" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Обадете се
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 6: Upholstery Cleaning -->
+    <section class="service-detail" id="upholstery-cleaning">
+        <div class="container">
+            <div class="service-detail-grid">
+                <div class="before-after-container">
+                    <div class="before-after-slider" data-service="upholstery">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                    <div class="before-after-slider" data-service="upholstery2">
+                        <div class="before-image"></div>
+                        <div class="after-image"></div>
+                        <div class="slider-handle"></div>
+                        <div class="before-after-labels">
+                            <span class="label">Преди</span>
+                            <span class="label">След</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail-content">
+                    <h2>Изпиране на мека мебел</h2>
+                    <p>Професионално изпиране на мека мебел с помощта на специални професионални машини и безопасни препарати. Възстановяваме свежестта и чистотата на вашите любими мебели с деликатно отношение към тъканите.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Изпиране на дивани и фотьойли</li>
+                        <li><i class="fas fa-check-circle"></i> Почистване на столове и матраци</li>
+                        <li><i class="fas fa-check-circle"></i> Професионално изпиране на килими</li>
+                        <li><i class="fas fa-check-circle"></i> Специални машини и препарати</li>
+                        <li><i class="fas fa-check-circle"></i> Деликатно отношение към тъканите</li>
+                        <li><i class="fas fa-check-circle"></i> Премахване на петна и миризми</li>
+                    </ul>
+                    <a href="tel:+359881234567" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Обадете се
+                    </a>
+                </div>
+                <div class="service-image-container">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&h=300&fit=crop" alt="Upholstery Cleaning Service" class="service-image">
+                    <div class="service-image-overlay">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <div class="eco-badge-large">ECO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Тоби Тобиас</h3>
+                    <p>Професионални услуги за почистване с парна технология за дълбока дезинфекция без химикали. Вашето здраве и комфорт са нашият приоритет.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Услуги</h3>
+                    <ul>
+                        <li><a href="services.html#home-cleaning">Абонаментно почистване на домове</a></li>
+                        <li><a href="services.html#bathroom-cleaning">Почистване на бани</a></li>
+                        <li><a href="services.html#kitchen-cleaning">Почистване на кухни</a></li>
+                        <li><a href="services.html#office-cleaning">Офис почистване</a></li>
+                        <li><a href="services.html#home-detailing">Дълбоко почистване</a></li>
+                        <li><a href="services.html#upholstery-cleaning">Изпиране на мебели</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <ul>
+                        <li><a href="index.html#equipment">Нашето оборудване</a></li>
+                        <li><a href="index.html#testimonials">Отзиви</a></li>
+                        <li><a href="services.html">Всички услуги</a></li>
+                        <li><a href="index.html#contact">Контакт</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакти</h3>
+                    <p><i class="fas fa-phone"></i> +359 88 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@tobi-tobias.bg</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ул. Витоша 15, София 1000</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Тоби Тобиас. Всички права запазени.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-out-cubic',
+            once: true
+        });
+
+        // Custom slide-in animation for service images and content
+        function initSlideInAnimations() {
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('slide-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all service image containers and content
+            document.querySelectorAll('.service-image-container, .service-detail-content').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initSlideInAnimations);
+
+        // Before/After Slider functionality
+        function initBeforeAfterSliders() {
+            const sliders = document.querySelectorAll('.before-after-slider');
+            
+            sliders.forEach(slider => {
+                const handle = slider.querySelector('.slider-handle');
+                const afterImage = slider.querySelector('.after-image');
+                let isDragging = false;
+
+                // Set different images for each service
+                const serviceType = slider.dataset.service;
+                const beforeImg = slider.querySelector('.before-image');
+                const afterImg = slider.querySelector('.after-image');
+
+                // Home cleaning images
+                if (serviceType.includes('home')) {
+                    beforeImg.style.backgroundImage = "url('Images/Before_Home_Window.jpg')";
+                    afterImg.style.backgroundImage = "url('Images/After_Home_Window.jpg')";
+                }
+                
+                // Bathroom cleaning images
+                if (serviceType.includes('bathroom')) {
+                    beforeImg.style.backgroundImage = "url('Images/Before_Bathroom.jpg')";
+                    afterImg.style.backgroundImage = "url('Images/After_Bathroom.jpg')";
+                }
+                
+                // Kitchen cleaning images
+                if (serviceType.includes('kitchen')) {
+                    beforeImg.style.backgroundImage = "url('Images/Before_Restaurant_Kitchen.jpg')";
+                    afterImg.style.backgroundImage = "url('Images/After_Restaurant_Kitchen.jpg')";
+                }
+                
+                // Office cleaning images
+                if (serviceType.includes('office')) {
+                    beforeImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&h=300&fit=crop')";
+                    afterImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=500&h=300&fit=crop')";
+                }
+                
+                // Deep cleaning images
+                if (serviceType.includes('deep')) {
+                    beforeImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&h=300&fit=crop')";
+                    afterImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop')";
+                }
+                
+                // Upholstery cleaning images
+                if (serviceType.includes('upholstery')) {
+                    beforeImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&h=300&fit=crop')";
+                    afterImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=300&fit=crop')";
+                }
+
+                function updateSlider(clientX) {
+                    const rect = slider.getBoundingClientRect();
+                    const offsetX = clientX - rect.left;
+                    const percentage = Math.max(0, Math.min(100, (offsetX / rect.width) * 100));
+                    
+                    handle.style.left = percentage + '%';
+                    afterImage.style.clipPath = `polygon(${percentage}% 0%, 100% 0%, 100% 100%, ${percentage}% 100%)`;
+                }
+
+                // Mouse events
+                handle.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    e.preventDefault();
+                });
+
+                slider.addEventListener('mousemove', (e) => {
+                    if (isDragging) {
+                        updateSlider(e.clientX);
+                    }
+                });
+
+                document.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+
+                // Touch events for mobile
+                handle.addEventListener('touchstart', (e) => {
+                    isDragging = true;
+                    e.preventDefault();
+                });
+
+                slider.addEventListener('touchmove', (e) => {
+                    if (isDragging) {
+                        const touch = e.touches[0];
+                        updateSlider(touch.clientX);
+                        e.preventDefault();
+                    }
+                });
+
+                document.addEventListener('touchend', () => {
+                    isDragging = false;
+                });
+
+                // Click to position
+                slider.addEventListener('click', (e) => {
+                    if (e.target !== handle) {
+                        updateSlider(e.clientX);
+                    }
+                });
+            });
+        }
+
+        // Initialize sliders when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initBeforeAfterSliders);
+
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const isActive = mobileMenu.classList.contains('active');
+            
+            if (isActive) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+            
+            // Toggle hamburger animation
+            mobileMenuToggle.classList.toggle('active');
+        }
+
+        // Open mobile menu
+        function openMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.add('active');
+            
+            // Prevent body scroll and handle viewport issues
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${window.scrollY}px`;
+            document.body.style.width = '100%';
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const scrollY = document.body.style.top;
+            
+            mobileMenu.classList.remove('active');
+            mobileMenuToggle.classList.remove('active');
+            
+            // Restore body scroll
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            
+            // Restore scroll position
+            if (scrollY) {
+                window.scrollTo(0, parseInt(scrollY || '0') * -1);
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.mobile-menu-toggle');
+            
+            if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close mobile menu on window resize if open
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+
+        // Handle orientation changes on mobile
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                if (mobileMenu.classList.contains('active')) {
+                    // Refresh mobile menu height after orientation change
+                    mobileMenu.style.height = '100vh';
+                    mobileMenu.style.height = '100dvh';
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
