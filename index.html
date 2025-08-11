@@ -541,9 +541,8 @@
         .hero {
             min-height: 100vh;
             height: 100vh;
-            background: url('Images/Eco_Landing.jpg') center/cover no-repeat;
-            color: var(--text-on-dark);
             position: relative;
+            color: var(--text-on-dark);
             display: flex;
             align-items: center;
             overflow: hidden;
@@ -558,18 +557,20 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(13, 79, 60, 0.4) 50%, rgba(0, 0, 0, 0.3) 100%);
-            z-index: 1;
+            background: url('Images/Eco_Landing.jpg') center/cover no-repeat;
+            opacity: 0.84;
+            z-index: 0;
         }
-
-        .hero::before {
+        
+        .hero::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 30% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(13, 79, 60, 0.4) 50%, rgba(0, 0, 0, 0.3) 100%), 
+                        radial-gradient(circle at 30% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
             z-index: 1;
         }
 
